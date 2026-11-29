@@ -94,3 +94,9 @@
 - [ai-affi/ai-affi-tiktokshop-plan-20261107.md](ai-affi/ai-affi-tiktokshop-plan-20261107.md) | TikTok Shop プラン全文
 
 <!-- ai-affi 2026-11-08 end -->
+
+## 2026-11-29 E-Hentai の AI 日本語 NTR
+
+検索は ai generated の完全一致、japanese、NTR、最低4つ星。日本時間 2026-09-29 20:32 から 2026-11-27 19:18 で66件。お気に入りは販売数ではない。
+
+画像を開いた成人8件の共通項と構図は `research/ntr-eh-ai-2026-11/`。学生制服、18歳未満、子どもの体格の相手は、共通項の母数に入れていない。
