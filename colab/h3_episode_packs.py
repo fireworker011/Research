@@ -273,9 +273,9 @@ def _on_off_modes(off_choice: str, off_when: str, on_choice: str, on_when: str) 
 # Card LoRAs the ward can try from the form. Default off. The sentences stay.
 MISSIONLG_MODES = _on_off_modes(
     "正常位LoRAオフ（迷ったらこれ）",
-    "M字は今の膝つきのまま。MISSIONLG は積まない",
-    "正常位LoRAオン（M字の挿入と絶頂）",
-    "M字の挿入と絶頂だけ MISSIONLG 1.0。相手が上に乗る学習なので、膝つきの文と喧嘩する",
+    "M字は今の膝つきのまま。正常位LoRAは積まない",
+    "正常位LoRAオン（仰向けで挿入したまま）",
+    "M字の挿入と絶頂を仰向けの正常位に替える。トリガー missionary_renderoverse。強度 0.6。steps 10。sampler er_sde。抜きも射精も無し",
 )
 MESSYBLOW_MODES = _on_off_modes(
     "フェラは今のまま（迷ったらこれ）",
@@ -703,8 +703,8 @@ TSUNO_MODES: dict[str, dict[str, Any]] = {
     "invite_ride": {
         "label_ja": "病室で横になって挿入",
         "choice_ja": "角・病室で横になって挿入",
-        "when_ja": "廃病室の土と草と糞の寝床。座り、キス、しゃがみ口、顔射、横になって一度入れて HOLD、円を描く腰で中出し、キス、入り口のあや一人。頭はフレームの右",
-        "hint_ja": "角は土と草と糞の寝床の縁に座る。個室へ行かない。終わりはあや一人",
+        "when_ja": "フェラ、顔射、ベロチューのあと、あやが地面に左を下にして横たわる。右足は上がる。そのあと角が後ろに横になり、右足の足首を持つ。挿入は肛門。マンコには入れない。頭はフレームの右",
+        "hint_ja": "ベロチューまでは今の並び。そのあと寝床の前の地面に横たわる。肛門。終わりはあや一人",
     },
     "invite_ride_column": {
         "label_ja": "病室で横になって挿入と同じ",

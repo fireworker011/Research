@@ -494,7 +494,7 @@ def test_notebook_is_one_cell_and_isolated():
     assert "次のシーンへ続ける" not in src
     assert "H3_EPISODE_COMBAT" in src
     assert 'MISSIONLG = "正常位LoRAオフ（迷ったらこれ）"' in src
-    assert "正常位LoRAオン（M字の挿入と絶頂）" in src
+    assert "正常位LoRAオン（仰向けで挿入したまま）" in src
     assert 'MESSYBLOW = "フェラは今のまま（迷ったらこれ）"' in src
     assert "フェラをMessyに差し替える" in src
     assert 'CLOSEUP = "超近距離オフ（迷ったらこれ）"' in src
@@ -2722,10 +2722,10 @@ def test_hospital_finger_pose_and_squat_toilet_modes():
     assert "models/3367732" in LORA_URLS["tentacles101"]
     assert "fileId=3255755" in LORA_URLS["tentacles101"]
     assert LORA_STRENGTHS["tentacles101"] == 0.9
-    assert LORA_FILES["missionlg"] == "MISSIONLG_H3_v1.safetensors"
-    assert "models/3403761" in LORA_URLS["missionlg"]
-    assert "fileId=3294817" in LORA_URLS["missionlg"]
-    assert LORA_STRENGTHS["missionlg"] == 1.0
+    assert LORA_FILES["missionlg"] == "minimax-h3-missionary-renderoverse-i2v-r16-v1.safetensors"
+    assert "models/3499342" in LORA_URLS["missionlg"]
+    assert "fileId=3411436" in LORA_URLS["missionlg"]
+    assert LORA_STRENGTHS["missionlg"] == 0.6
     assert LORA_FILES["messyblow"] == "MessyBlowjob_v1_H3.safetensors"
     assert "models/3399472" in LORA_URLS["messyblow"]
     assert "fileId=3289886" in LORA_URLS["messyblow"]
@@ -2930,20 +2930,20 @@ def test_hospital_anal_fist_grabs_feces_then_smears_and_licks():
     assert "analfinger" not in extra_keys(fist)
     assert "solodildo" not in extra_keys(fist)
     assert pull.get("source") == "chain"
-    assert "while the right hand is still inside the anus" in pull["action"].lower()
-    assert "pulls that mass out of the anus" in pull["action"].lower()
-    assert "in one swift motion" in pull["action"].lower()
+    assert "the right hand slides out of the anus" in pull["action"].lower()
     assert "stretched wide" in pull["action"].lower()
     assert "twists that fist" in fist["action"].lower()
     assert "hips push back" in fist["action"].lower()
-    assert "closed around a mass of thick brown feces" in pull["action"].lower()
-    assert "whole hand is coated thick with brown feces" in pull["action"].lower()
+    assert "climaxes with the fist still inside the anus" in fist["action"].lower()
+    assert "feces" not in pull["action"].lower()
     assert "wide open ring" in pull["action"].lower()
     assert "smiles" in smear["action"].lower()
-    assert "sensual strokes" in smear["action"].lower()
-    assert "across her chest, her breasts, and her belly" in smear["action"].lower()
+    assert "licks that hand from below" in smear["action"].lower()
+    assert "hand is down low" in smear["action"].lower()
+    assert "feces" not in smear["action"].lower()
     assert "analfist" not in extra_keys(smear)
-    assert "licks the thick brown feces off that hand" in out["action"].lower()
+    assert "licks that hand from below" in out["action"].lower()
+    assert "feces" not in out["action"].lower()
     assert "walks right" in out["action"].lower()
     assert out.get("connect") == "end"
     _assert_hospital_bans(ep)
@@ -2954,7 +2954,7 @@ def test_card_lora_choices_stay_off_until_the_form_says_on():
     assert ui_default("missionlg") == "正常位LoRAオフ（迷ったらこれ）"
     assert ui_choices("missionlg") == [
         "正常位LoRAオフ（迷ったらこれ）",
-        "正常位LoRAオン（M字の挿入と絶頂）",
+        "正常位LoRAオン（仰向けで挿入したまま）",
     ]
     assert ui_default("messyblow") == "フェラは今のまま（迷ったらこれ）"
     assert ui_choices("messyblow") == [
@@ -2973,19 +2973,23 @@ def test_card_lora_choices_stay_off_until_the_form_says_on():
         raw,
         story_override="誘う",
         invite_pose_override="M字",
-        missionlg_override="正常位LoRAオン（M字の挿入と絶頂）",
+        missionlg_override="正常位LoRAオン（仰向けで挿入したまま）",
     )
     assert on["render"]["missionlg"] == "on"
     seat = next(b for b in on["beats"] if b["id"] == "03-kiss")
     peak = next(b for b in on["beats"] if b["id"] == "03-kiss-peak")
     walk = next(b for b in on["beats"] if b["id"] == "03-kiss-walk")
-    assert ("missionlg", 1.0) in extra_lora_entries(seat)
-    assert ("missionlg", 1.0) in extra_lora_entries(peak)
+    assert ("missionlg", 0.6) in extra_lora_entries(seat)
+    assert ("missionlg", 0.6) in extra_lora_entries(peak)
     assert "missionlg" not in extra_keys(walk)
-    assert seat["action"] == seat_off["action"]
+    assert seat["action"] != seat_off["action"]
+    assert "lies flat on her back" in seat["action"].lower()
+    assert seat.get("sampler") == "er_sde" and seat.get("steps") == 10
+    assert "m-shape" in seat_off["action"].lower()
     seat_prompt = build_beat_prompt(on, seat, trigger=merge_trigger("", seat))
-    assert "MISSIONLG" in seat_prompt
-    assert "missionary" not in seat_prompt.lower()
+    assert "missionary_renderoverse" in seat_prompt
+    assert "no ejaculation" in seat_prompt.lower()
+    assert "both forearms" in seat_prompt.lower()
     assert validate_episode(on, root=HOSPITAL_DIR) == []
     toilet = prepare_episode(
         raw,
@@ -3291,9 +3295,9 @@ def test_hospital_shino_stays_35cm_and_horn_prefix_beats_stay():
     assert side_ids.index("04-tsuno-sidekiss") < side_ids.index("04-tsuno-aim")
     assert side_ids.index("04-tsuno-aim") < side_ids.index("04-tsuno-ride")
     side_aim = next(b for b in side["beats"] if b["id"] == "04-tsuno-aim")
-    assert "far long edge" in side_aim["action"].lower()
-    assert "right leg is raised, bent at the knee" in side_aim["action"].lower()
-    assert "glans presses on the pussy lips" in side_aim["action"].lower()
+    assert "left side behind aya" in side_aim["action"].lower()
+    assert "right leg is raised high" in side_aim["action"].lower()
+    assert "pressed on the closed anus" in side_aim["action"].lower()
     assert "shaft stays outside" in side_aim["action"].lower()
 
     anal = prepare_episode(raw, tsuno_override="後ろアナル")
@@ -6836,7 +6840,7 @@ def test_hospital_ride_foot_fork_keeps_both_seats():
     horn_bent = prepare_episode(raw, tsuno_override="角・騎乗")
     horn_seat = next(b for b in horn_bent["beats"] if b["id"] == "04-tsuno-ride")
     assert "on their sides" in horn_seat["action"].lower()
-    assert "travels into the pussy" in horn_seat["action"].lower()
+    assert "travels into the anus" in horn_seat["action"].lower()
     assert "lifts" not in horn_seat["action"].lower()
     assert "forearms" not in horn_seat["action"].lower()
     assert "feet in the air" not in horn_seat["action"].lower()
@@ -6968,7 +6972,8 @@ def test_hospital_tsuno_ride_and_stall_are_new_stories():
     assert "folds down" not in seat_prompt.lower()
     assert "sideride" not in extra_keys(seat)
     assert "thrust" not in extra_keys(seat)
-    assert "hold still joined at the base" in seat["action"].lower()
+    assert "travels into the anus" in seat["action"].lower()
+    assert "vagina from behind" not in seat["action"].lower()
     assert seat.get("connect") == "cut"
     assert beat_source(seat) == "chain"
     peak = next(b for b in ride["beats"] if b["id"] == "04-tsuno-peak")
@@ -6977,7 +6982,8 @@ def test_hospital_tsuno_ride_and_stall_are_new_stories():
     assert "heads stay at the left" not in seat["camera"].lower()
     assert "sheen of sweat" in seat["action"].lower()
     assert extra_lora_entries(peak)[0] == ("spoonlg", 1.0)
-    assert "thrusts into aya's vagina from behind" in peak["action"].lower()
+    assert "inside the anus" in peak["action"].lower()
+    assert "vagina from behind" not in peak["action"].lower()
     assert "right leg is raised" in peak["action"].lower()
     assert "gyrates" not in peak["action"].lower()
     assert "daddy" not in peak["action"].lower()
@@ -6999,7 +7005,7 @@ def test_hospital_tsuno_ride_and_stall_are_new_stories():
     assert "The grown shaft is gone" in walk["action"]
     assert walk.get("connect") == "cut"
     assert beat_source(walk) == "chain"
-    assert "pulls out of aya's pussy" in walk["action"].lower()
+    assert "pulls out of aya's anus" in walk["action"].lower()
     spot = next(b for b in ride["beats"] if b["id"] == "04-tsuno-meet-spot")
     assert "foot of the soil bed" in spot["action"].lower()
     assert "doorway" not in spot["action"].lower()
@@ -7018,7 +7024,7 @@ def test_hospital_tsuno_ride_and_stall_are_new_stories():
     kiss_joined = next(b for b in ride["beats"] if b["id"] == "04-tsuno-ride-kiss")
     assert kiss_joined.get("connect") == "chain" and beat_source(kiss_joined) == "chain"
     assert beat_source(next(b for b in cut["beats"] if b["id"] == "04-tsuno-ride-kiss")) == "chain"
-    assert "TRAVELS INTO" in seat["action"] and "HOLD" in seat["action"]
+    assert "TRAVELS INTO" in seat["action"] and "anus" in seat["action"].lower()
     assert "front from the doorway" not in seat["camera"].lower()
     assert "front from the doorway" not in peak["camera"].lower()
     assert "beside the thigh" in seat["camera"].lower()
@@ -7026,9 +7032,9 @@ def test_hospital_tsuno_ride_and_stall_are_new_stories():
     assert "lifts" not in seat["action"].lower()
     lie = next(b for b in ride["beats"] if b["id"] == "04-tsuno-lie")
     assert "front from the doorway" not in lie["camera"].lower()
-    assert "lowers her hip onto the soil bed" in lie["action"].lower()
-    assert "shaft stays in the gap" in lie["action"].lower()
-    assert "upper thigh opens wide" in lie["action"].lower()
+    assert "lies down on the left side behind aya" in lie["action"].lower()
+    assert "shaft stays outside" in lie["action"].lower()
+    assert "raised right ankle" in lie["action"].lower()
     spit = next(b for b in ride["beats"] if b["id"] == "04-tsuno-spit")
     assert spit.get("connect") == "cut"
     assert extra_lora_entries(spit)[:2] == [("kiss", 0.5), ("cumouf", 0.5)]
@@ -7331,7 +7337,8 @@ def test_hospital_retired_anal_dildo_selects_fist_and_gin_onahole_and_spoon_leg(
     assert beat_source(walk) == "t2v"
     horn = prepare_episode(raw, tsuno_override="角・病室で横になって挿入")
     seat = next(b for b in horn["beats"] if b["id"] == "04-tsuno-ride")
-    assert SPOON_TRIGGER in merge_trigger("", seat)
+    assert SPOON_TRIGGER not in merge_trigger("", seat)
+    assert "into the anus" in seat["action"].lower()
     assert " a man " not in seat["action"].lower()
     assert validate_episode(stall, root=HOSPITAL_DIR) == []
     assert validate_episode(gin, root=HOSPITAL_DIR) == []

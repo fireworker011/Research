@@ -10,7 +10,7 @@
 
 - リポジトリ: `fireworker011/Research`
 - ブランチ: `cursor/h3-lora-cards-d736`
-- PR: https://github.com/fireworker011/Research/pull/222 （下書きのまま。ready にしない）
+- PR: https://github.com/fireworker011/Research/pull/222 （レビュー待ち。下書きに戻さない）
 - Colab: https://colab.research.google.com/github/fireworker011/Research/blob/cursor/h3-lora-cards-d736/minimax_h3_episode_bot.ipynb
 - 台本: `minimaxh3/episodes/hospital-exit-adult/episode.json`
 - エンジン: `colab/h3_episode.py` と `minimaxh3/h3_episode.py` はバイト一致。`h3_episode_packs.py` も同様。直した側を `cp` し、`cmp` が黙るまで終えない。テストは `colab/` を先に読む
@@ -39,7 +39,7 @@ pytest は 129 通過。開いたときのフォームは変えていない。�
 - チェーンの文は「opening frame から一本の時間で続く」。プロンプトに I2V という語は書かない。ページは、その呼び方をするとカメラが飛び、光が青へ寄る、と書いている。開いたフォーム（誘う、トイレ触手、灰色は膝曲げ、角は横、干潟、昼、晴れ）で T2V のままなのは `01-cover` と `06-doggy-spot` だけ。先頭は T2V。れいの出会いは、前の歩きをこのカットへ続けない。ほかの拍は I2V。
 - 病棟の style から `no anime, no illustration` を外した。live-action photoreal は残る。否定は描かれる。
 - トイレ・アナルディルドは廃止。欄の「トイレ・アナルディルド」はアナルフィストになる。ファイル `H3_anal_dildo_ref2va_v01.safetensors` は取らない。古いファイルは消さない。膣の「トイレ・ディルド」は残す。開いたときの選択はトイレ触手のまま。
-- 角の横は Spooning Sex - Leg Up に差し替えた。ファイル `spooning-sex-mh3-e34-az420.safetensors`。Civitai 1803312、version 3444113、fileId 3342746。Cuddle Cup `SPOONLG_CUDDLECUP_v1.safetensors` はもう取らない。学習文はトリガーに残す。その文には a man がある。動作文は角のまま。あやは左を下にして横になり、右足を曲げて上げ、角の右手がその足を持つ。頭はフレームの右。円を描く腰は外した。
+- 角の横は Spooning Sex - Leg Up。ファイル `spooning-sex-mh3-e34-az420.safetensors`。Civitai 1803312、version 3444113、fileId 3342746。フェラ、顔射、ベロチューはそのまま。そのあとあやが地面に左を下にして横たわり、右足を上げる。頭はフレームの右、足は左。次に角が後ろ、フレームの左に横になり、右手でその右足首を持つ。挿入はその後で、肛門。マンコには入れない。学習文の vagina と a man は、この並びのプロンプトに出さない。円を描く腰は肛門の絶頂に残す。
 - ギンに「灰色・触手オナホ」を足した。ギン一人。直立の 24cm へ円筒のオナホを通し、半分まで上下してから亀頭へ戻す。ファイル `alizevert20.safetensors`。Civitai 3020417、version 3429399、fileId 3324978。強度 1.0。竿は `penis` 0.45。既定の騎乗は変えていない。
 - 二人の病棟拍から `nothing new enters` を外した。その文は三人目を描く。代わりに同じ二人。犬の拍は変えていない。
 - キャスト欄で no / never から始まる句はプロンプトに出さない。JSON の lock は残す。ギンの lock の `no penis` は残る。舐めの動作文は `hairless pussy`。`no eyeballs` と `no fifth finger` はプロンプトに出さない。
@@ -72,7 +72,7 @@ pytest は 129 通過。開いたときのフォームは変えていない。�
 - 最初にマンコへ入る拍は、着座の瞬間にあやが新しい快楽で口を開く。絶頂の顔は本文のまま。
 - チェーンの押し当ては、開始の姿勢を保ったまま竿役だけ少し右へ回す。しのの遭遇も見つめ合い。
 - 指アナルは `04-toilet-in` → `04-toilet-afin` → `04-toilet-afast` → `04-toilet-out`。afin は `analfinger` 1.0、トリガー `anal_finger`。ファイル `af_h3_vids512_imgs1024_000011750.safetensors`。Civitai 2988249、version 3388162、fileId 3277184。afast は絶頂のあと指が抜け、肛門は開いた輪、指先と輪の周りに糞。out は指先を舐めて歩く。10秒。名前アナル指、指、指アナルはこの行。ディルドはトイレ・ディルドのまま膣。
-- アナルフィストは `04-toilet-in` → `04-toilet-afist` → `04-toilet-afpull` → `04-toilet-afsmear` → `04-toilet-out`。並びは指アナルと同じ前かがみ。afist と afpull は `analfist` 0.9、トリガー `4n4lfi5tin6`。ファイル `h3-selfanalfisting-k3nk-step00015400.safetensors`。Civitai 3016789、version 3424713、fileId 3328774。見本のこのファイルは 0.9。afist は右手の拳を手首まで入れ、中でひねり、出し入れし、さらに深くひねる。腰は腕へ押し戻す。肘までは書かない。マンコは下の閉じた割れ目のまま。afpull は手が肛門の中にあるうちに糞の塊を握り、一気にその塊を持って抜く。抜いた尻穴は開ききった輪。手は糞を握ったまま。afsmear は興奮した笑顔で、その糞を胸と腹へなまめしく塗る。out は手を舐めてから歩く。駅と英語の見本文は使わない。名前アナルフィスト、フィスト、アナルディルドはこの行。指アナルとは別。
+- アナルフィストは `04-toilet-in` → `04-toilet-afist` → `04-toilet-afpull` → `04-toilet-afsmear` → `04-toilet-out`。並びは指アナルと同じ前かがみ。afist と afpull は `analfist` 0.9、トリガー `4n4lfi5tin6`。ファイル `h3-selfanalfisting-k3nk-step00015400.safetensors`。Civitai 3016789、version 3424713、fileId 3328774。見本のこのファイルは 0.9。afist は右手の拳を手首まで入れ、中でひねり、出し入れし、さらに深くひねり、拳が中にあるまま絶頂する。腰は腕へ押し戻す。肘までは書かない。マンコは下の閉じた割れ目のまま。afpull は手を抜く。糞はつかない。抜いた尻穴は開ききった輪。手は空。afsmear は手を下に置いたままその手をなめ、尻穴は開いたまま。out はその手を下でなめてから歩く。駅と英語の見本文は使わない。名前アナルフィスト、フィスト、アナルディルドはこの行。指アナルとは別。
 
 生成はしていない。
 
@@ -115,7 +115,7 @@ pytest は 129 通過。開いたときのフォームは変えていない。�
 
 フォームの選択肢。既定はオフ。オンにした回だけ積む。動作の本文は変えない。フォームは開いたとき BRANCH `cursor/h3-lora-cards-d736`。開いたままの Colab は、開き直して Run all。
 
-- 正常位 `missionlg`。ファイル `MISSIONLG_H3_v1.safetensors`。version 3403761、fileId 3294817。トリガー `MISSIONLG`。カードの強度は 1.0。既定は「正常位LoRAオフ（迷ったらこれ）」。オンは「正常位LoRAオン（M字の挿入と絶頂）」。オンのとき、動作文に M-shape と kneel と between がある挿入と絶頂だけ `missionlg` 1.0 を足す。id が `-walk` で終わる歩きと、便器の一人 M字は足さない。学習は、相手が上に乗って腰を回し、受けが腰を上げる。病棟の M字は、相手が膝をつき、あやの骨盤は床、PROFILE の全身。1.0 は膝つきの文と喧嘩する。サンプルの一部は GRINDLG との合成ファイルと beta6 を使っている。公開ファイルはその合成ではない。
+- 正常位 `missionlg`。ファイル `minimax-h3-missionary-renderoverse-i2v-r16-v1.safetensors`。Civitai 3071886、version 3499342、fileId 3411436。トリガー `missionary_renderoverse`。ページの開始強度は 0.6。見本は steps 10、sampler `er_sde`。既定は「正常位LoRAオフ（迷ったらこれ）」。オンは「正常位LoRAオン（仰向けで挿入したまま）」。オンのとき、動作文に M-shape と kneel と between がある挿入と絶頂だけ、仰向けで脚を曲げて開き、相手は両前腕で支え、挿入したまま遅い前後、に替える。抜きも射精も無し。カメラは地面の高さの真横で固定。歩きと、便器の一人 M字は足さない。古い `MISSIONLG_H3_v1.safetensors` は消さない。Drive にあれば新しいファイルを取る。
 - フェラ `messyblow`。ファイル `MessyBlowjob_v1_H3.safetensors`。version 3399472、fileId 3289886。トリガー `ME$$Y.`。サンプル強度は 1.0。既定は「フェラは今のまま（迷ったらこれ）」。オンは「フェラをMessyに差し替える」。`blowjob` が付いている拍だけ `messyblow` 1.0 に差し替え、その拍の `bl0w_j0b` を外して `ME$$Y.` を足す。口の文はそのまま。絵は顔を前後に突く、泡、口から抜く。
 - 超近距離 `closeup`。ファイル `closeup_nsfw.safetensors`。version 3399711、fileId 3290118。サンプル強度は 0.5。トリガー語は無い。既定は「超近距離オフ（迷ったらこれ）」。オンは「超近距離オン（穴の見える拍）」。`anuspussy` が付いている拍に `closeup` 0.5 を足す。画面が穴へ寄る。病棟の画面は両足まで入れる。オンにすると足が切れることがある。
 
@@ -236,13 +236,13 @@ Colab の「前の最終フレームから続ける」は `connect=chain`。
 - oral chain: あやが深く膝を曲げる。閉じた唇が根元往復。blowjob 0.8 + mystic 0.5 + penis 0.45。トリガーは `bl0w_j0b`。横挿入と寝室アナルの両方。STANDS は書かない
 - wait chain: 一度口から出す。WHITE はあやの顔と舌。寄り。extra は cumshot 1.0 + cmst 0.8 + penis 0.45 + mystic 0.5。トリガーは `CUMSH0T` `cmst` `PENISLORA`。cumshot は 1.0 未満だと絵の具になる
 - spit cut: あやがしゃがみから両足で立つ。角は土のベッドの縁に座ったまま。口が付き、あやの舌が WHITE を角の舌へ渡す。涎の糸。カメラはドア正面。extra は kiss 0.5 + cumouf 0.5。トリガーは `CUMOUF`。寝室 Jack-O には付けない
-- beckon chain: 角が先に縁から土のベッドへ滑って横になる。空いた手がベッドへ手招き。あやはベッド横の床に立ったまま。カメラはベッド横の `PROFILE`。距離は固定。全身
-- lie cut: あやが膝を土のベッドに上げ、腰を下ろして角の前で同じ向きに横になる。上の膝は窓へ上がる。下の脚は土のベッド。胸は窓。角の近い腕はあやの首の下。もう一方の手は上がった腿。竿は太ももの外側。カメラはベッド横の `PROFILE`。`FRONT from the doorway` は書かない。参照は Drive `1QLLFwFEMCtXvnghJaXiRp6DadqzdaluM`
-- sidekiss chain: 胸は窓のまま、顎だけ肩越しに戻して口が付く。上の膝は窓へ上がったまま。角の手はその腿。竿は太ももの外側。カメラはベッド横の `PROFILE`。`FRONT from the doorway` は書かない
-- ride 10秒 cut: 横のまま。頭はフレームの右、足は左。上の膝はカメラ側。下の脚は土のベッド。汗。角の腰が土のベッドに沿って一度前へ。太ももの線に沿って一度マンコへ入れて `HOLD still joined at the BASE until the last frame`。結合部は太ももの横、画面中央。extra 先頭 spoonlg 1.0、penis 0.6。trigger は `SPOONLG.`。Turbo は切る。`LIFTS` も前腕も空中の足も書かない
-- peak 10秒 chain: 同じ横向き。頭は右。角の近い手は上がった膝。角は背後からマンコへ入れ、腰を速く円く回しながら抜き差しする。あやは肩越しに角を見る。それから密着して中。溢れ。`HOLD still joined at the BASE until the last frame`。結合部は太ももの横、画面中央。`FRONT from the doorway` は消す。extra は spoonlg 1.0 + penis 0.6 + synth 0.4 + thrust 0.55 + aerith 0.8。トリガーは `SPOONLG.` と円腰の文と中出しの文と `PENISLORA`。あやは「あ、いく」。参考の頭が左でも、この場面の頭は右
+- beckon chain: ベロチューのあと、あやだけが地面に左を下にして横たわる。右足は上がる。頭は右、足は左。角はまだ立っている。カメラは `PROFILE`。全身
+- lie cut: 角がそのあとフレームの左、あやの後ろに左を下にして横になる。右手は上がった右足首。竿は外。マンコは閉じた割れ目。カメラは地面の高さで固定
+- sidekiss chain: 同じ姿勢のまま、あやは肩越しに顎を戻す。口は付かない。亀頭は閉じた肛門。竿は外
+- ride 10秒 cut: 地面に左を下。頭はフレームの右、足は左。右足は上がり、角の右手がその足首。角はフレームの左、あやの後ろ。汗。竿は肛門へ入り、遅い前後。マンコは下の閉じた割れ目。学習文の vagina は出さない。結合部は太ももの横。extra 先頭 spoonlg 1.0、penis 0.6。`LIFTS` も前腕も空中の足も書かない
+- peak 10秒 chain: 同じ横向き。頭は右。右足は上がったまま。角は肛門の中で腰を円く回しながら抜き差しする。マンコには入れない。あやは肩越しに角を見る。それから密着して肛門で中。溢れは肛門の縁。結合部は太ももの横。extra は spoonlg 1.0 + penis 0.6 + synth 0.4 + thrust 0.55 + aerith 0.8。トリガーは中出しの文と `PENISLORA`。学習文の vagina は出さない。あやは「あ、いく」。頭は右
 - ride-kiss chain: 結合のまま口。kiss 0.5
-- walk cut: 0–3 秒はベッドで口、ここで抜ける。そのあと入り口のあや一人。`No penis` `The grown shaft is gone`
+- walk cut: 0–3 秒は口、ここで肛門から抜ける。そのあと入り口のあや一人。`No penis` `The grown shaft is gone`
 
 竿を書くカットは `erect ashen-gray 24cm`。あやに竿は生やさない。寝室の walk の次の `04-dog-spot` も、チェーンと着地では I2V。犬の spot を T2V に戻さない。
 
@@ -487,7 +487,7 @@ Colab の **開始シーン** が空なら最初から。beat id を書くと、
 
 ## 便器の定義と 2026-10-03 の直し
 
-便器は三択。洋式汚物まみれは小便・オナニー・ディルド・指アナル・アナルフィスト。白い磁器に茶色の汚れ。和式汚物まみれは和式排出と和式ミキ。床と同じ高さの和式パンに茶色の汚れ。有機物植物の洋式は触手だけ。植物のボウルに粘液。触手は有機物便器以外に出さない。ディルドは洋式汚物の便座の横。右手で持つ。吸盤も植物の口も使わない。extra は `solodildo` 0.7。ファイル `dildoing-mh3-e60-az420.safetensors`。Civitai 2903074、version 3282820、fileId 3167066。カードに強度の数字は無いので 0.7 のまま。トリガーは `pumping a dildo insider her vagina`。洋式のディルドは膣をポンプする。指アナルは同じ洋式汚物。前かがみで右手の人差し指。`analfinger` 1.0。ディルドは積まない。アナルフィストも同じ洋式汚物。前かがみで右手の拳を手首まで入れ、中でひねる。抜くときは手が中にあるうちに糞の塊を握り、一気に抜く。尻穴は開ききった輪。興奮した笑顔で胸と腹へなまめしく塗る。その手を舐めてから歩く。`analfist` 0.9。指アナルの LoRA もディルドも積まない。
+便器は三択。洋式汚物まみれは小便・オナニー・ディルド・指アナル・アナルフィスト。白い磁器に茶色の汚れ。和式汚物まみれは和式排出と和式ミキ。床と同じ高さの和式パンに茶色の汚れ。有機物植物の洋式は触手だけ。植物のボウルに粘液。触手は有機物便器以外に出さない。ディルドは洋式汚物の便座の横。右手で持つ。吸盤も植物の口も使わない。extra は `solodildo` 0.7。ファイル `dildoing-mh3-e60-az420.safetensors`。Civitai 2903074、version 3282820、fileId 3167066。カードに強度の数字は無いので 0.7 のまま。トリガーは `pumping a dildo insider her vagina`。洋式のディルドは膣をポンプする。指アナルは同じ洋式汚物。前かがみで右手の人差し指。`analfinger` 1.0。ディルドは積まない。アナルフィストも同じ洋式汚物。前かがみで右手の拳を手首まで入れ、中でひねり、拳が中にあるまま絶頂する。手を抜く。糞はつかない。尻穴は開ききった輪。手は下でなめてから歩く。`analfist` 0.9。指アナルの LoRA もディルドも積まない。
 
 顔射は `cumfacial` 0.8。ファイル `cum_facial_000005400.safetensors`。FunPhantom version 3290895、fileId 3175377。公開名は `face_cum_000001000.safetensors`。トリガーは `cmst` を先に置く。ページの開始帯は 0.75–0.85。ギンの口は先に竿が口の外へ出て、白い筋は亀頭の先の尿道から顔と舌へ。かなの顔射と角の顔射も同じ LoRA。
 

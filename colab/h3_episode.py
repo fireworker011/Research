@@ -335,11 +335,10 @@ LORA_FILES = {
     # HMPussy V2. One file. Trained words Pussy, vagina, anus. Ward photoreal stays 0.40.
     # Model 2846342 version 3436891 fileId 3334021. The Eros file does not count.
     "anuspussy": "HMPussyV2.safetensors",
-    # Missionary grind augmenter. Trigger MISSIONLG. Card strength 1.0.
-    # Trained as him on top, rolling grind, she lifts her hips. Not on the ward M-shape
-    # (kneel, pelvis stays down, full-body PROFILE). Registered only.
-    # Model 3000657 version 3403761 fileId 3294817.
-    "missionlg": "MISSIONLG_H3_v1.safetensors",
+    # Renderoverse missionary I2V. Trigger missionary_renderoverse. Page strength 0.6.
+    # Sample is steps 10, sampler er_sde, static lateral, already inside, no withdrawal.
+    # Model 3071886 version 3499342 fileId 3411436.
+    "missionlg": "minimax-h3-missionary-renderoverse-i2v-r16-v1.safetensors",
     # Messy oral. Trigger ME$$Y. Sample strength 1.0. Face-fuck, spit foam, pull-out.
     # Ward oral stays on blowjob v3. Registered only.
     # Model 2997232 version 3399472 fileId 3289886.
@@ -399,7 +398,7 @@ LORA_URLS = {
     "doggy": "https://civitai.com/api/download/models/3317042?fileId=3202556",
     "siderear": "https://civitai.com/api/download/models/3362792?fileId=3250615",
     "anuspussy": "https://civitai.com/api/download/models/3436891?fileId=3334021",
-    "missionlg": "https://civitai.com/api/download/models/3403761?fileId=3294817",
+    "missionlg": "https://civitai.com/api/download/models/3499342?fileId=3411436",
     "messyblow": "https://civitai.com/api/download/models/3399472?fileId=3289886",
     "closeup": "https://civitai.com/api/download/models/3399711?fileId=3290118",
     "cumfacial": "https://civitai.com/api/download/models/3290895?fileId=3175377",
@@ -442,7 +441,7 @@ LORA_STRENGTHS = {
     "doggy": 0.5,
     "siderear": 0.8,
     "anuspussy": 0.4,
-    "missionlg": 1.0,
+    "missionlg": 0.6,
     "messyblow": 1.0,
     "closeup": 0.5,
     # FunPhantom says start at 0.75-0.85.
@@ -551,7 +550,7 @@ PRESETS: dict[str, dict[str, Any]] = expand_presets()
 # and muddies the hit. Fight beats bump to 12 euler+beta (16 cap). 20 OOMs with Larry+combat at 10s.
 COMBAT_STEPS = 12
 BEAT_STEPS_RANGE = (4, 16)
-SAMPLERS = ("euler", "res_multistep")
+SAMPLERS = ("euler", "res_multistep", "er_sde")
 SCHEDULERS = ("simple", "beta")
 COMBAT_SAMPLER = "euler"
 COMBAT_SCHEDULER = "beta"
@@ -4904,6 +4903,66 @@ def _missionlg_beat(beat: dict[str, Any]) -> bool:
     return not str(beat.get("id") or "").endswith("-walk")
 
 
+def _missionary_roles(beat: dict[str, Any]) -> tuple[str, str]:
+    """Who is on her back, and who is above. Gin-on-her-back keeps Aya above."""
+    low = str(beat.get("action") or "").lower()
+    names = {
+        "miki": "Miki",
+        "rei": "Rei",
+        "kana": "Kana",
+        "shino": "Shino",
+        "gin": "Gin",
+        "tsuno": "Tsuno",
+        "slime": "Slime",
+        "anthro": "Anthro",
+    }
+    if "gin on her back" in low or "gin stays on her back" in low:
+        return "Gin", "Aya"
+    cast = [str(item) for item in beat.get("cast") or []]
+    others = [names[item] for item in cast if item in names]
+    partner = others[0] if others else "The partner"
+    return "Aya", partner
+
+
+def _apply_missionary_sample(beat: dict[str, Any]) -> None:
+    """Replace the kneel M-shape with the published flat-on-back sample. Off leaves the JSON."""
+    receiver, partner = _missionary_roles(beat)
+    original = str(beat.get("action") or "")
+    shaft = ""
+    for piece in (
+        "the erect 24cm the same vivid purple as the hips not pale-tan flesh, wet peeling rotting patches on the shaft",
+        "the erect 35cm",
+        "the erect 20cm",
+        "the erect ashen-gray 24cm",
+        "the grown erect 24cm",
+    ):
+        if piece in original:
+            shaft = piece
+            break
+    action = (
+        f"{receiver} lies flat on her back on the ground, legs bent and apart. "
+        f"{partner} faces her from above with the body supported on both forearms. "
+        f"{partner}'s penis stays inside {receiver}'s vagina during slow, continuous thrusts. "
+        "Both faces and the hip connection stay visible throughout. "
+        "No ejaculation. The penis does not withdraw. The pose does not change. "
+        "One continuous take. The camera stays static."
+    )
+    if shaft:
+        action += f" The shaft stays {shaft}."
+    beat["action"] = action
+    beat["camera"] = (
+        "Medium lateral shot at ground height. The camera stays static. "
+        "Both faces and the hip connection stay visible throughout. "
+        f"{receiver} lies flat on her back. {partner} is above her, supported on both forearms."
+    )
+    beat["steps"] = 10
+    beat["sampler"] = "er_sde"
+    trigger = str(beat.get("trigger") or "").replace("MISSIONLG", "").strip()
+    if "missionary_renderoverse" not in trigger:
+        trigger = (trigger + "\nmissionary_renderoverse").strip()
+    beat["trigger"] = trigger
+
+
 _ENEMY_WOMEN = frozenset({"miki", "rei", "kana", "shino", "gin", "tsuno", "slime", "anthro"})
 
 
@@ -4980,6 +5039,7 @@ def apply_card_loras(ep: dict[str, Any]) -> dict[str, Any]:
         if mission and _missionlg_beat(beat) and "missionlg" not in keys:
             entries.append(("missionlg", float(LORA_STRENGTHS["missionlg"])))
             keys.add("missionlg")
+            _apply_missionary_sample(beat)
             changed = True
         if close and "anuspussy" in keys and "closeup" not in keys:
             entries.append(("closeup", float(LORA_STRENGTHS["closeup"])))
@@ -7170,19 +7230,18 @@ def _hospital_i2v_lines(beat: dict[str, Any]) -> list[str]:
         )
     if bid == "04-toilet-afpull":
         lines.append(
-            "She climaxes, then the hand slides out of the anus closed around a mass of thick brown feces. "
-            "The whole hand is coated thick with brown feces. The anus stays a wide open ring. "
+            "The right hand slides out of the anus. "
+            "The anus stays a wide open ring. "
             "The place and the rendering stay the opening frame."
         )
     if bid == "04-toilet-afsmear":
         lines.append(
-            "She smiles and wipes the feces-coated hand across her chest, her breasts, and her belly. "
-            "Thick brown feces stays smeared on the chest and the belly. The hand stays coated."
+            "The right hand stays low, below the open anus. "
+            "She licks that hand. The anus stays a wide open ring."
         )
-    if bid == "04-toilet-out" and "licks the thick brown feces off that hand" in low:
+    if bid == "04-toilet-out" and "licks that hand from below" in low:
         lines.append(
-            "The feces-coated hand goes to the open mouth. "
-            "She licks the thick brown feces off that hand until the hand is clean. "
+            "The hand stays low while she licks it. "
             "Then she straightens and walks for the rest of the clip."
         )
     if bid == "04-toilet-out" and "licks that fingertip" in low:
@@ -7590,7 +7649,7 @@ _LORA_TRIGGER_TOKENS = (
     ("jpnmoans", "jpnMoans"),
     ("blowjob", "bl0w_j0b"),
     ("messyblow", "ME$$Y."),
-    ("missionlg", "MISSIONLG"),
+    ("missionlg", "missionary_renderoverse"),
     ("cunny", "performing cunnilingus"),
     ("thumbinbutt", "thum1n8utt"),
     ("solodildo", DILDO_TRIGGER),
@@ -7630,6 +7689,8 @@ def merge_trigger(base: str, beat: dict[str, Any]) -> str:
         parts.append(ANIME2REAL_TRIGGER)
     for key, token in _LORA_TRIGGER_TOKENS:
         if key not in keys:
+            continue
+        if key == "spoonlg" and "anus" in str(beat.get("action") or "").lower():
             continue
         if " " in token:
             if token not in joined():
@@ -8197,6 +8258,7 @@ _LORA_REPLACED_FILES: dict[str, tuple[str, ...]] = {
     "solodildo": ("h3_base_dildo_v1.0_9250.safetensors",),
     "kiss": ("cxy_kiss_lora_h3_v01_step1750.safetensors",),
     "cumfacial": ("face_cum_000001000.safetensors",),
+    "missionlg": ("MISSIONLG_H3_v1.safetensors",),
 }
 
 # These published file ids return 404. The URL stays. A Drive copy is not replaced.
